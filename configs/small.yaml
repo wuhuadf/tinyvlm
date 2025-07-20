@@ -1,0 +1,28 @@
+name: small
+vision:
+  image_size: 224
+  patch_size: 14
+  dim: 768
+  depth: 12
+  heads: 12
+lm:
+  dim: 1024
+  depth: 16
+  heads: 16
+  max_seq: 2048
+connector: mlp
+
+optim:
+  lr: 2.0e-4
+  weight_decay: 0.05
+  warmup_steps: 1000
+  betas: [0.9, 0.95]
+
+train:
+  batch_size: 32
+  max_steps: 60000
+  grad_clip: 1.0
+  dtype: bfloat16
+  log_every: 50
+  eval_every: 2000
+  ckpt_every: 5000
