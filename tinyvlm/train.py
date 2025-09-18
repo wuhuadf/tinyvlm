@@ -52,6 +52,10 @@ class Trainer:
         with torch.amp.autocast("cuda", dtype=self.dtype):
             out = self.model(images, input_ids, labels=labels)
             loss = out["loss"]
+        if not torch.isfinite(loss):
+            # skip the step rather than NaN the whole run
+            self.opt.zero_grad(set_to_none=True)
+            return {"loss": float("nan"), "lr": lr, "skipped": True}
         loss.backward()
         nn.utils.clip_grad_norm_(self.model.parameters(),
                                  self.cfg["train"]["grad_clip"])
