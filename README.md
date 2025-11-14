@@ -109,7 +109,7 @@ else is standard transformer training.
 - [x] Pretrain loop with cosine LR
 - [x] Greedy / top-k generation
 - [x] SentencePiece tokenizer
-- [ ] Instruction finetuning script
+- [x] Instruction finetuning script
 - [ ] Support bootstrapping from a public CLIP vision tower
 - [ ] Per-image-resolution bucketed batching
 
