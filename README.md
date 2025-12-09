@@ -110,7 +110,7 @@ else is standard transformer training.
 - [x] Greedy / top-k generation
 - [x] SentencePiece tokenizer
 - [x] Instruction finetuning script
-- [ ] Support bootstrapping from a public CLIP vision tower
+- [x] Support bootstrapping from a public CLIP vision tower
 - [ ] Per-image-resolution bucketed batching
 
 ## Why "tiny"?
