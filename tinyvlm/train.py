@@ -72,16 +72,22 @@ class Trainer:
         step = 0
         t0 = time.time()
         loss_sum = 0.0
+        skipped = 0
 
         while step < max_steps:
             for batch in self.loader:
                 metrics = self.step(batch, step)
-                loss_sum += metrics["loss"]
+                if metrics.get("skipped"):
+                    skipped += 1
+                else:
+                    loss_sum += metrics["loss"]
                 if step % log_every == 0 and step > 0:
-                    avg = loss_sum / log_every
+                    avg = loss_sum / max(1, log_every - skipped)
                     ips = log_every / max(1e-9, time.time() - t0)
-                    print(f"step {step:6d}  loss {avg:.4f}  lr {metrics['lr']:.2e}  iter/s {ips:.2f}")
+                    extra = f"  skipped {skipped}" if skipped else ""
+                    print(f"step {step:6d}  loss {avg:.4f}  lr {metrics['lr']:.2e}  iter/s {ips:.2f}{extra}")
                     loss_sum = 0.0
+                    skipped = 0
                     t0 = time.time()
                 if step % ckpt_every == 0 and step > 0:
                     self.save(step)
