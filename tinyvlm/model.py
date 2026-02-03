@@ -40,7 +40,8 @@ class TinyVLM(nn.Module):
         """Replace every occurrence of image_token_id with the vision tokens
         from the corresponding image. Returns a sequence of embeddings.
         """
-        # naive: assume exactly one <image> token per sequence
+        # naive: assume exactly one <image> token per sequence.
+        # If multi-image support becomes useful we'd need to change this.
         vision = self.vision(images)           # [B, N+1, Dv]
         v_proj = self.connector(vision)        # [B, N+1, Dl]
 
