@@ -22,7 +22,7 @@ from .tokenizer import Tokenizer
 class InstructDataset(Dataset):
     def __init__(self, jsonl_path, image_root, tokenizer: Tokenizer,
                  max_text_tokens=160, image_size=224):
-        self.items = [json.loads(l) for l in open(jsonl_path)]
+        self.items = [json.loads(l) for l in open(jsonl_path, encoding="utf-8")]
         self.image_root = Path(image_root)
         self.tok = tokenizer
         self.max_text_tokens = max_text_tokens
