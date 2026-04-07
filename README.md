@@ -113,6 +113,11 @@ else is standard transformer training.
 - [x] Support bootstrapping from a public CLIP vision tower
 - [ ] Per-image-resolution bucketed batching
 
+## Training notes
+
+See [`docs/training-notes.md`](docs/training-notes.md) for hyperparams
+that actually matter and pitfalls I've hit.
+
 ## Why "tiny"?
 
 Because I wanted it small enough to read on a plane. The `tiny` config has
