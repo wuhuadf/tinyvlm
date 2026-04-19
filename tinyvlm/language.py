@@ -49,6 +49,7 @@ class DecoderBlock(nn.Module):
 class TinyLM(nn.Module):
     def __init__(self, vocab_size, dim=512, depth=8, heads=8, max_seq=2048):
         super().__init__()
+        self.max_seq = max_seq
         self.tok = nn.Embedding(vocab_size, dim)
         self.pos = nn.Embedding(max_seq, dim)
         self.blocks = nn.ModuleList([DecoderBlock(dim, heads) for _ in range(depth)])
@@ -59,6 +60,11 @@ class TinyLM(nn.Module):
     def forward_embeds(self, embeds, attn_mask=None):
         # embeds: [B, T, D] — allows VLM to inject visual tokens
         B, T, _ = embeds.shape
+        if T > self.max_seq:
+            raise ValueError(
+                f"sequence length {T} exceeds max_seq={self.max_seq}. "
+                f"Increase lm.max_seq in your config."
+            )
         pos = self.pos(torch.arange(T, device=embeds.device))
         x = embeds + pos
         for b in self.blocks:
